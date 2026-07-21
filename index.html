@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fígols — a trail guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3; --ink:#23302A; --pine:#2E5E45; --pine-deep:#1E3F2E;
+    --ochre:#BE6A30; --stone:#837D6E; --line:#E6E1D6; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif; font-size:16px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:0 22px}
+  a{color:var(--pine); text-underline-offset:3px; text-decoration-thickness:1px}
+  a:focus-visible{outline:2px solid var(--ochre); outline-offset:3px; border-radius:2px}
+
+  .hero-photo{width:100%; max-width:430px; height:auto; display:block; margin:0 auto 30px; border-radius:18px; border:6px solid #fff; box-shadow:0 3px 22px rgba(35,48,42,.15)}
+  header.hero{padding:64px 0 20px; text-align:center}
+  .eyebrow{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--ochre); margin:0 0 14px}
+  .hero h1{
+    font-family:"Fraunces",Georgia,serif; font-weight:500; font-size:clamp(46px,15vw,74px);
+    line-height:.94; margin:0; letter-spacing:-.01em;
+  }
+  .hero .sub{font-size:15px; color:var(--stone); margin:16px auto 0; max-width:34ch}
+
+  .ridge{display:block; width:100%; height:46px; margin:26px 0 4px; color:var(--line)}
+
+  section{padding:30px 0}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 4px}
+  .sec-head .n{font-family:"Fraunces",serif; font-size:15px; color:var(--ochre); font-weight:600}
+  h2{font-family:"Fraunces",Georgia,serif; font-weight:500; font-size:28px; margin:0; letter-spacing:-.01em}
+  .sec-note{color:var(--stone); font-size:14px; margin:6px 0 22px}
+
+  .thing{padding:16px 0; border-top:1px solid var(--line)}
+  .thing:first-of-type{border-top:none}
+  .thing h3{font-family:"Inter",sans-serif; font-size:16px; font-weight:500; margin:0}
+  .thing p{margin:4px 0 0; font-size:14px; color:var(--stone); line-height:1.6}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin:0 0 14px;
+  }
+  .card.feature{border-color:var(--pine); border-width:1.5px}
+  .badge{
+    display:inline-block; background:var(--pine); color:#fff; font-size:11px; font-weight:500;
+    letter-spacing:.06em; text-transform:uppercase; padding:4px 11px; border-radius:20px; margin:0 0 12px;
+  }
+  .badge.rock{background:var(--ochre)}
+  .card-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+  .card h3{font-family:"Fraunces",serif; font-weight:500; font-size:21px; margin:0; letter-spacing:-.01em}
+  .rating{white-space:nowrap; font-size:14px; color:var(--ochre); font-weight:500}
+  .place{font-size:12.5px; color:var(--stone); margin:3px 0 10px; letter-spacing:.01em}
+  .card .desc{font-size:14px; color:#4a544d; line-height:1.62; margin:0}
+
+  .stats{display:flex; gap:22px; margin:2px 0 12px}
+  .stats .k{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--stone)}
+  .stats .v{font-family:"Fraunces",serif; font-size:19px; font-weight:500}
+
+  .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .btn{
+    display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:500;
+    text-decoration:none; color:var(--pine-deep); background:#F1F0E8;
+    border:1px solid var(--line); border-radius:9px; padding:8px 13px; transition:background .15s;
+  }
+  .btn:hover{background:#E7E5DA}
+  .btn svg{width:15px; height:15px; flex:none}
+
+  .logistics{background:#EFEEE5; border-radius:14px; padding:18px 20px; margin-top:8px}
+  .logistics p{margin:0; font-size:13.5px; color:#4a544d; line-height:1.65}
+
+  footer{padding:38px 0 60px; text-align:center; color:var(--stone); font-size:12.5px; line-height:1.7}
+  footer .ridge{margin:0 0 26px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img class="hero-photo" src="data:image/jpeg;base64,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" alt="The girls, all smiles, on holiday">
+    <p class="eyebrow">Berguedà · Catalonia</p>
+    <h1>Fígols</h1>
+    <p class="sub">A little trail guide for the girls — where to walk the big days, and where to land once the boots come off.</p>
+    <svg class="ridge" viewBox="0 0 640 46" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 L90 18 L150 30 L240 6 L310 26 L400 12 L470 28 L560 14 L640 34" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </header>
+
+  <section id="evenings">
+    <div class="sec-head"><span class="n">01</span><h2>Evenings</h2></div>
+    <p class="sec-note">Things worth doing once the walking's done.</p>
+
+    <div class="thing">
+      <h3>Sunset on the ridge</h3>
+      <p>Drive up to Rasos de Peguera or the Serra d'Ensija viewpoints for golden hour over the whole valley. <a href="https://www.google.com/maps/search/?api=1&query=Rasos%20de%20Peguera">Open in Maps</a></p>
+    </div>
+    <div class="thing">
+      <h3>Berga old town</h3>
+      <p>Wander the medieval streets around Plaça Sant Pere; a gelato or a vermut on a terrace. <a href="https://www.google.com/maps/search/?api=1&query=Pla%C3%A7a%20Sant%20Pere%20Berga">Open in Maps</a></p>
+    </div>
+    <div class="thing">
+      <h3>Medieval Bagà</h3>
+      <p>The porticoed Plaça Porxada and old quarter make a lovely slow after-dinner stroll. <a href="https://www.google.com/maps/search/?api=1&query=Pla%C3%A7a%20Porxada%20Bag%C3%A0">Open in Maps</a></p>
+    </div>
+    <div class="thing">
+      <h3>Cingles de Vallcebre</h3>
+      <p>Long limestone cliff lines that catch the last light beautifully. <a href="https://www.google.com/maps/search/?api=1&query=Cingles%20de%20Vallcebre">Open in Maps</a></p>
+    </div>
+    <div class="thing">
+      <h3>Stargazing by Pedraforca</h3>
+      <p>Dark skies out toward Saldes — bring a blanket and look up. <a href="https://www.google.com/maps/search/?api=1&query=Saldes%20Pedraforca">Open in Maps</a></p>
+    </div>
+  </section>
+
+  <svg class="ridge" viewBox="0 0 640 46" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30 L80 12 L170 32 L250 16 L330 34 L420 10 L500 30 L580 18 L640 28" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+
+  <section id="cheap">
+    <div class="sec-head"><span class="n">02</span><h2>Easy on the wallet · €</h2></div>
+    <p class="sec-note">Hearty, honest, good value.</p>
+
+    <div class="card">
+      <div class="card-top"><h3>Restaurant Cal Travé</h3><span class="rating">★ 4.5</span></div>
+      <p class="place">Berga · open late, daily</p>
+      <p class="desc">Warm, authentic, great-value menú del día — the canelones get singled out again and again. Kitchen runs till midnight, so no rush after a long day.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Restaurant%20Cal%20Trav%C3%A9%20Berga&query_place_id=ChIJUS-JPzQIpRIRgVGgjN4Rz-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+        <a class="btn" href="tel:+34669550827"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Cal Ramon</h3><span class="rating">★ 4.3</span></div>
+      <p class="place">Bagà · dinner Fri–Sun</p>
+      <p class="desc">Small family-run spot in a pretty medieval town — clean, home-style Catalan cooking. Simple and friendly.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cal%20Ramon%20Bag%C3%A0&query_place_id=ChIJe0Oda9x0pRIRSJUp2yKcZ7Q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+        <a class="btn" href="tel:+34938245008"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="mid">
+    <div class="sec-head"><span class="n">03</span><h2>A step up · €€</h2></div>
+    <p class="sec-note">Still very reasonable, a bit more special.</p>
+
+    <div class="card feature">
+      <span class="badge">Top pick</span>
+      <div class="card-top"><h3>Restaurant Caliu</h3><span class="rating">★ 4.7</span></div>
+      <p class="place">Berga · dinner 8–10pm · closed Sun</p>
+      <p class="desc">The standout of the area. Mediterranean–Asian fusion, lots of veg and vegan options, a big entrecôte, and — rare treat — quiet enough to actually talk. Day menu around €18.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Restaurant%20Caliu%20Berga&query_place_id=ChIJ1ZW-cDMIpRIR3rNF7L3S4B8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+        <a class="btn" href="tel:+34938213463"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Estones casa de sabors</h3><span class="rating">★ 4.8</span></div>
+      <p class="place">Guardiola de Berguedà · dinner Thu–Sat</p>
+      <p class="desc">Modern, inventive plates — bao buns, octopus, homemade desserts — in a tiny town. Highest-rated in the whole area. Book ahead, it fills fast.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Estones%20casa%20de%20sabors%20Guardiola&query_place_id=ChIJ_7HwkiJ1pRIRzusG78qJe7s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+        <a class="btn" href="tel:+34658303870"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Gretta</h3><span class="rating">★ 4.4</span></div>
+      <p class="place">Berga · till 11pm · closed Thu</p>
+      <p class="desc">Central, family-run, with a terrace. Tapas and local coca (Catalan flatbread); lunch menu around €12–16. Relaxed and easy.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Gretta%20Berga&query_place_id=ChIJmXFIOssJpRIRiZ2Nehnf2OI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+        <a class="btn" href="tel:+34938222005"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Hostal Pedraforca</h3><span class="rating">★ 4.5</span></div>
+      <p class="place">Maçaners (Saldes) · till 9:30pm, daily</p>
+      <p class="desc">Worth it for the view alone — the Pedraforca massif fills the window at sunset. Lovely Catalan soups and cream. Perfect if they hike that side of the range.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hostal%20Pedraforca%20Ma%C3%A7aners&query_place_id=ChIJAzkJBKSYpRIRBx_SkARyTv0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+        <a class="btn" href="tel:+34938241000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Restaurant La Cabana</h3><span class="rating">★ 4.4</span></div>
+      <p class="place">Berga · dinner Fri–Sat · treat night</p>
+      <p class="desc">Fine dining at a fair price, with a panoramic view over Berga. Seasonal, local produce, attentive service. Save it for a celebration.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Restaurant%20La%20Cabana%20Berga&query_place_id=ChIJmXpx-bUJpRIRc6ALL5iJBek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+        <a class="btn" href="tel:+34938210470"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+      </div>
+    </div>
+  </section>
+
+  <svg class="ridge" viewBox="0 0 640 46" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 34 L70 10 L160 30 L250 8 L340 28 L430 12 L520 32 L600 14 L640 30" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+
+  <section id="hikes">
+    <div class="sec-head"><span class="n">04</span><h2>Big days out · ~20 km</h2></div>
+    <p class="sec-note">Serious high-mountain routes. Good fitness, proper boots, plenty of water, and a downloaded GPS track all recommended.</p>
+
+    <div class="card feature">
+      <span class="badge rock">Signature route</span>
+      <div class="card-top"><h3>Pedraforca 360°</h3></div>
+      <p class="place">From Gósol · PR-C 127</p>
+      <div class="stats">
+        <div><div class="k">Distance</div><div class="v">16.5 km</div></div>
+        <div><div class="k">Ascent</div><div class="v">~915 m</div></div>
+        <div><div class="k">Grade</div><div class="v">Hard</div></div>
+      </div>
+      <p class="desc">A full loop right around the iconic forked massif — Catalonia's most photographed mountain — through the Cadí-Moixeró natural park. You see the peak from every angle. The area's must-do.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=G%C3%B3sol%2C%20Lleida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Trailhead</a>
+        <a class="btn" href="https://pedratour.com/en/st-tour/trekking-hike-around-the-pedraforca-360o/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>Route detail</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Picasso Trail</h3></div>
+      <p class="place">From Gósol</p>
+      <div class="stats">
+        <div><div class="k">Distance</div><div class="v">19.0 km</div></div>
+        <div><div class="k">Time</div><div class="v">~7–8 h</div></div>
+        <div><div class="k">Grade</div><div class="v">Hard</div></div>
+      </div>
+      <p class="desc">The most popular long route in the area, named for Picasso, who spent the summer of 1906 in Gósol. Varied terrain and big elevation — the closest thing to a true 20 km day.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=G%C3%B3sol%2C%20Lleida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Trailhead</a>
+        <a class="btn" href="https://www.komoot.com/guide/1772865/hiking-around-bergueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>Route detail</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Collell pass – Lluís Estasen refuge loop</h3></div>
+      <p class="place">From Gósol</p>
+      <div class="stats">
+        <div><div class="k">Distance</div><div class="v">16.8 km</div></div>
+        <div><div class="k">Grade</div><div class="v">Hard</div></div>
+      </div>
+      <p class="desc">Climbs to the Collell pass and the Lluís Estasen mountain refuge under Pedraforca's dramatic north face — a classic hut target and a good mid-route rest. Overlaps the Cavalls del Vent circuit.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=G%C3%B3sol%2C%20Lleida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Trailhead</a>
+        <a class="btn" href="https://femturisme.cat/en/routes/circular-turn-in-pedraforca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>Route detail</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h3>Gallina Pelada ridge <span style="font-family:Inter;font-size:12px;color:var(--stone);font-weight:400">(local option)</span></h3></div>
+      <p class="place">From Fígols / Font Negra · extendable to ~18 km</p>
+      <div class="stats">
+        <div><div class="k">Distance</div><div class="v">7–18 km</div></div>
+        <div><div class="k">Ascent</div><div class="v">~705 m</div></div>
+        <div><div class="k">Grade</div><div class="v">Mod–hard</div></div>
+      </div>
+      <p class="desc">Right above Fígols, no long drive. Coniferous forest and alpine meadow up to the Ensija ridge, with the best views of Pedraforca from the summit. String the ridge together for a bigger day.</p>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=F%C3%ADgols%2C%20Barcelona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Trailhead</a>
+        <a class="btn" href="https://www.wikiloc.com/hiking-trails/pujada-a-la-gallina-pelada-per-la-font-negra-serra-densija-10034204"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>GPS track</a>
+      </div>
+    </div>
+
+    <div class="logistics">
+      <p>The Gósol routes sit on the far (west) side of Pedraforca — roughly a 45–60 min drive from Fígols. The Gallina Pelada ridge is the closest big day, straight up from the village. Trail hours, refuge openings, and restaurant times all shift with the season, so a quick call or check ahead never hurts.</p>
+    </div>
+  </section>
+
+  <footer>
+    <svg class="ridge" viewBox="0 0 640 46" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 32 L100 14 L190 30 L280 10 L370 30 L460 12 L550 30 L640 16" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    Restaurant ratings from Google. Routes from Komoot, Wikiloc, Pedratour, and femturisme.<br>
+    Made with love for the girls · Fígols, Berguedà.
+  </footer>
+
+</div>
+</body>
+</html>
